@@ -5,7 +5,7 @@
 [![PHP](https://img.shields.io/badge/php-%E2%89%A5%208.5-777bb4)](https://www.php.net/releases/8.5/en.php)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Entity contracts for the CoolMS platform, and the **extras** engine -- dynamic
+Entity contracts for the CoolMS platform, and the **extras** engine: dynamic
 per-entity fields stored in a JSON column and described by a schema resolved at
 runtime.
 
@@ -28,11 +28,11 @@ it needs through interfaces other packages implement:
 |---|---|---|
 | `Contract\FieldSchemaSourceInterface` | record-defined fields for an alias, in the neutral schema shape | the field-management module |
 | `Contract\FieldMetadataSourceInterface` | resolved per-property metadata and override provenance | the same |
-| `Contract\EntityTypeSchemaContributorInterface` | **optional** -- a type's parent chain and cached schema | a runtime-types module |
+| `Contract\EntityTypeSchemaContributorInterface` | **optional**: a type's parent chain and cached schema | a runtime-types module |
 | `Contract\ExtrasNormalizationExclusionInterface` | "this type is normalized elsewhere" | any module with its own normalizer |
 
 Only the first is required. With no type contributor installed there is no
-schema inheritance -- which is correct for an install without runtime types,
+schema inheritance, which is correct for an install without runtime types,
 not a silently disabled feature.
 
 Ports return **neutral shapes** (plain arrays), never the implementing module's
@@ -48,11 +48,11 @@ translatable, orderable).
 
 ## Related packages
 
-- `coolms/entity-application` -- platform composition: reflection field extraction,
+- `coolms/entity-application`: platform composition: reflection field extraction,
   the extras-flattening normalizer, widget renderers
-- `coolms/entity-doctrine` -- ORM/DBAL adapters: mapping driver, validation
+- `coolms/entity-doctrine`: ORM/DBAL adapters: mapping driver, validation
   listener, generated virtual columns, per-platform schema and upsert managers
-- `coolms/entity-bundle` -- Symfony integration
+- `coolms/entity-bundle`: Symfony integration
 
 ## Installation
 
